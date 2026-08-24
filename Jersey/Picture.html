@@ -1,0 +1,164 @@
+<style>
+    body{
+    margin:0;
+    font-family:Arial;
+    background:#08111f;
+    color:white;
+}
+
+.container{
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+    color:#ff2d4d;
+}
+
+.gallery{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:30px;
+}
+
+/* LEFT IMAGES */
+
+.left{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.square{
+    width:280px;
+    height:200px;
+    object-fit:cover;
+    border:4px solid red;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+/* LOVE TEXT */
+
+.love-text{
+    writing-mode:vertical-rl;
+    text-orientation:upright;
+    font-size:28px;
+    color:#ff3355;
+    font-weight:bold;
+    letter-spacing:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:300px;
+    min-width:60px;
+}
+
+/* RIGHT IMAGES */
+
+.right{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+}
+
+.circle-item{
+    text-align:center;
+}
+
+.circle{
+    width:220px;
+    height:220px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid #ff3355;
+    cursor:pointer;
+}
+
+.circle-item p{
+    margin-top:8px;
+    color:#ffd5dc;
+}
+
+/* POPUP */
+
+#popup{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.9);
+    justify-content:center;
+    align-items:center;
+}
+
+#popup img{
+    width:90%;
+    max-width:800px;
+    border-radius:20px;
+    border:4px solid red;
+}
+</style>
+<body>
+
+<div class="container">
+
+    <h1>❤️ LOVE GALLERY ❤️</h1>
+
+    <div class="gallery">
+
+        <!-- LEFT SIDE - 3 IMAGE BOXES -->
+        <div class="left">
+
+            <img src="1.jpg" class="square" onclick="showImage(this.src)">
+            <img src="2.jpg" class="square" onclick="showImage(this.src)">
+            <img src="3.jpg" class="square" onclick="showImage(this.src)">
+
+        </div>
+
+        <!-- LOVE TEXT -->
+        <div class="love-text">LOVE U</div>
+
+        <!-- RIGHT SIDE - CIRCLE IMAGES -->
+        <div class="right">
+
+            <div class="circle-item">
+                <img src="G.jpg" class="circle" onclick="showImage(this.src)">
+                <p>Pretty ❤️</p>
+            </div>
+
+            <div class="circle-item">
+                <img src="C.jpg" class="circle" onclick="showImage(this.src)">
+                <p>Cute 🥺</p>
+            </div>
+
+            <div class="circle-item">
+                <img src="P.jpg" class="circle" onclick="showImage(this.src)">
+                <p>Palambing Ikaw 💕</p>
+            </div>
+
+            <div class="circle-item">
+                <img src="IMY.jpg" class="circle" onclick="showImage(this.src)">
+                <p>I Miss You 😭</p>
+            </div>
+
+            <div class="circle-item">
+                <img src="S.jpg" class="circle" onclick="showImage(this.src)">
+                <p>Sad 😢</p>
+            </div>
+            <div class="circle-item">
+                <img src="H.jpg" class="circle" onclick="showImage(this.src)">
+                <p>Happy 😄</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- POPUP IMAGE -->
+<div id="popup" onclick="closePopup()">
+    <img id="popupImg">
+</div>
+
+</body>

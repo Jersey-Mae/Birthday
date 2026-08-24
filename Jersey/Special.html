@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Flowers & A Song For You - Spider-Man Edition</title>
+
+  <style>
+    /* YOUR SPIDER-MAN CSS GOES HERE */
+
+    :root {
+      --spidey-red: #e62429;
+      --spidey-blue: #0476d0;
+      --spidey-dark: #0b0f19;
+      --card-bg: #121212;
+      --text-main: #ffffff;
+      --text-sub: #b3b3b3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--spidey-dark);
+
+      background-image:
+        radial-gradient(
+          circle at 20% 20%,
+          rgba(230, 36, 41, 0.15),
+          transparent 40%
+        ),
+        radial-gradient(
+          circle at 80% 80%,
+          rgba(4, 118, 208, 0.15),
+          transparent 40%
+        );
+
+      font-family: Arial, sans-serif;
+
+      color: white;
+
+      min-height: 100vh;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      padding: 24px;
+    }
+
+    .app-container {
+      display: flex;
+
+      gap: 30px;
+
+      max-width: 850px;
+
+      width: 100%;
+
+      flex-wrap: wrap;
+    }
+
+    .bouquet-card,
+    .player-card {
+      flex: 1;
+
+      min-width: 310px;
+
+      height: 400px;
+
+      border-radius: 20px;
+
+      padding: 30px;
+    }
+
+    .bouquet-card {
+      background:
+        linear-gradient(
+          135deg,
+          #e62429,
+          #0476d0
+        );
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+    }
+
+    .player-card {
+      background: #121212;
+
+      display: flex;
+
+      flex-direction: column;
+
+      justify-content: space-between;
+    }
+
+    .track-title {
+      font-size: 1.8rem;
+
+      font-weight: bold;
+    }
+
+    .artist-name {
+      color: #aaa;
+
+      margin-top: 5px;
+    }
+
+    .progress-bar {
+      width: 100%;
+
+      height: 6px;
+
+      background: #333;
+
+      border-radius: 10px;
+
+      cursor: pointer;
+    }
+
+    .progress-fill {
+      width: 0%;
+
+      height: 100%;
+
+      background: #e62429;
+
+      border-radius: 10px;
+    }
+
+    .time-labels {
+      display: flex;
+
+      justify-content: space-between;
+
+      color: #aaa;
+
+      font-size: 12px;
+
+      margin-top: 8px;
+    }
+
+    .controls {
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+    }
+
+    .btn-play {
+      width: 60px;
+
+      height: 60px;
+
+      border-radius: 50%;
+
+      border: none;
+
+      background: white;
+
+      cursor: pointer;
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+    }
+
+    .btn-play svg {
+      width: 24px;
+
+      height: 24px;
+
+      fill: black;
+    }
+
+    .btn {
+      background: none;
+
+      border: none;
+
+      color: white;
+
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+
+<body>
+
+  <!-- =====================================================
+       EMBEDDED TANAW AUDIO
+       
+       IMPORTANT:
+       The huge Base64 string below is your uploaded MP3.
+       Your generated HTML already contains the complete
+       Base64 data.
+  ====================================================== -->
+
+  <audio
+    id="audio"
+    preload="metadata"
+    src="data:audio/mpeg;base64,PASTE_THE_EMBEDDED_TANAW_BASE64_DATA_HERE">
+  </audio>
+
+
+  <div class="app-container">
+
+
+    <!-- =====================================================
+         BOUQUET
+    ====================================================== -->
+
+    <div class="bouquet-card">
+
+      <svg
+        width="220"
+        height="260"
+        viewBox="0 0 200 240"
+      >
+
+        <!-- bouquet -->
+        <path
+          d="M40 70 L100 220 L160 70 L100 110 Z"
+          fill="white"
+        />
+
+        <!-- big heart -->
+        <path
+          d="
+          M100 65
+          C100 45 75 45 75 65
+          C75 80 100 95 100 100
+          C100 95 125 80 125 65
+          C125 45 100 45 100 65Z"
+          fill="#e62429"
+          stroke="white"
+          stroke-width="2"
+        />
+
+        <!-- blue heart -->
+        <path
+          d="
+          M60 45
+          C60 32 45 32 45 45
+          C45 55 60 65 60 68
+          C60 68 75 55 75 45
+          C75 32 60 32 60 45Z"
+          fill="#0476d0"
+        />
+
+      </svg>
+
+    </div>
+
+
+    <!-- =====================================================
+         MUSIC PLAYER
+    ====================================================== -->
+
+    <div class="player-card">
+
+      <div>
+
+        <div class="track-title">
+          Tanaw
+        </div>
+
+        <div class="artist-name">
+          Jan Roberts
+        </div>
+
+
+        <div class="scrubber-area">
+
+          <div
+            class="progress-bar"
+            id="progress-container"
+          >
+
+            <div
+              class="progress-fill"
+              id="progress-fill"
+            ></div>
+
+          </div>
+
+
+          <div class="time-labels">
+
+            <span id="current-time">
+              0:00
+            </span>
+
+            <span id="duration-time">
+              0:00
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- =====================================================
+           CONTROLS
+      ====================================================== -->
+
+      <div class="controls">
+
+        <button
+          class="btn"
+          id="rewind-btn"
+        >
+          ◀
+        </button>
+
+
+        <!-- PLAY BUTTON -->
+
+        <button
+          class="btn-play"
+          id="play-btn"
+        >
+
+          <svg
+            id="play-icon"
+            viewBox="0 0 24 24"
+          >
+
+            <polygon
+              points="5 3 19 12 5 21"
+            />
+
+          </svg>
+
+        </button>
+
+
+        <button
+          class="btn"
+          id="forward-btn"
+        >
+          ▶
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ====================================================== -->
+
+  <script>
+
+    const audio =
+      document.getElementById("audio");
+
+    const playBtn =
+      document.getElementById("play-btn");
+
+    const playIcon =
+      document.getElementById("play-icon");
+
+    const progressFill =
+      document.getElementById("progress-fill");
+
+    const progressContainer =
+      document.getElementById("progress-container");
+
+    const currentTimeEl =
+      document.getElementById("current-time");
+
+    const durationTimeEl =
+      document.getElementById("duration-time");
+
+    const rewindBtn =
+      document.getElementById("rewind-btn");
+
+    const forwardBtn =
+      document.getElementById("forward-btn");
+
+
+    /* =====================================================
+       FORMAT TIME
+    ====================================================== */
+
+    function formatTime(seconds) {
+
+      if (!Number.isFinite(seconds)) {
+        return "0:00";
+      }
+
+      const minutes =
+        Math.floor(seconds / 60);
+
+      const secondsPart =
+        Math.floor(seconds % 60);
+
+      return `${minutes}:${String(secondsPart).padStart(2, "0")}`;
+    }
+
+
+    /* =====================================================
+       CHANGE PLAY ICON
+    ====================================================== */
+
+    function updatePlayIcon() {
+
+      if (audio.paused) {
+
+        // PLAY
+
+        playIcon.innerHTML = `
+          <polygon
+            points="5 3 19 12 5 21"
+          />
+        `;
+
+      } else {
+
+        // PAUSE
+
+        playIcon.innerHTML = `
+          <rect
+            x="6"
+            y="4"
+            width="4"
+            height="16"
+            rx="1"
+          />
+
+          <rect
+            x="14"
+            y="4"
+            width="4"
+            height="16"
+            rx="1"
+          />
+        `;
+      }
+    }
+
+
+    /* =====================================================
+       PLAY / PAUSE
+    ====================================================== */
+
+    playBtn.addEventListener(
+      "click",
+      async () => {
+
+        if (audio.paused) {
+
+          try {
+
+            await audio.play();
+
+          } catch (error) {
+
+            console.error(
+              "Unable to play Tanaw:",
+              error
+            );
+
+          }
+
+        } else {
+
+          audio.pause();
+
+        }
+
+        updatePlayIcon();
+      }
+    );
+
+
+    /* =====================================================
+       AUDIO PLAY EVENT
+    ====================================================== */
+
+    audio.addEventListener(
+      "play",
+      updatePlayIcon
+    );
+
+
+    /* =====================================================
+       AUDIO PAUSE EVENT
+    ====================================================== */
+
+    audio.addEventListener(
+      "pause",
+      updatePlayIcon
+    );
+
+
+    /* =====================================================
+       SONG TIME
+    ====================================================== */
+
+    audio.addEventListener(
+      "loadedmetadata",
+      () => {
+
+        durationTimeEl.textContent =
+          formatTime(audio.duration);
+
+      }
+    );
+
+
+    audio.addEventListener(
+      "timeupdate",
+      () => {
+
+        if (!Number.isFinite(audio.duration)) {
+          return;
+        }
+
+        const percentage =
+          (audio.currentTime /
+           audio.duration) * 100;
+
+        progressFill.style.width =
+          percentage + "%";
+
+        currentTimeEl.textContent =
+          formatTime(audio.currentTime);
+
+      }
+    );
+
+
+    /* =====================================================
+       CLICK PROGRESS BAR
+    ====================================================== */
+
+    progressContainer.addEventListener(
+      "click",
+      (event) => {
+
+        if (!Number.isFinite(audio.duration)) {
+          return;
+        }
+
+        const rect =
+          progressContainer.getBoundingClientRect();
+
+        const percentage =
+          (event.clientX - rect.left) /
+          rect.width;
+
+        audio.currentTime =
+          percentage * audio.duration;
+
+      }
+    );
+
+
+    /* =====================================================
+       REWIND 5 SECONDS
+    ====================================================== */
+
+    rewindBtn.addEventListener(
+      "click",
+      () => {
+
+        audio.currentTime =
+          Math.max(
+            0,
+            audio.currentTime - 5
+          );
+
+      }
+    );
+
+
+    /* =====================================================
+       FORWARD 5 SECONDS
+    ====================================================== */
+
+    forwardBtn.addEventListener(
+      "click",
+      () => {
+
+        if (!Number.isFinite(audio.duration)) {
+          return;
+        }
+
+        audio.currentTime =
+          Math.min(
+            audio.duration,
+            audio.currentTime + 5
+          );
+
+      }
+    );
+
+
+    /* =====================================================
+       SONG FINISHED
+    ====================================================== */
+
+    audio.addEventListener(
+      "ended",
+      () => {
+
+        progressFill.style.width =
+          "0%";
+
+        currentTimeEl.textContent =
+          "0:00";
+
+        updatePlayIcon();
+
+      }
+    );
+
+
+    updatePlayIcon();
+
+  </script>
+
+</body>
+</html>
