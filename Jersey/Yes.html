@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Love ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #fff;
+
+    background:
+        radial-gradient(
+            circle at 50% 15%,
+            rgba(220, 30, 50, .20),
+            transparent 32%
+        ),
+        linear-gradient(
+            145deg,
+            #05070d,
+            #101827 50%,
+            #07101c
+        );
+
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   SPIDER WEB BACKGROUND
+========================= */
+
+.web {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .15;
+}
+
+.web::before,
+.web::after {
+    content: "";
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border: 1px solid #e21f2f;
+    border-radius: 50%;
+}
+
+.web::before {
+    width: 130vw;
+    height: 130vw;
+}
+
+.web::after {
+    width: 90vw;
+    height: 90vw;
+}
+
+.web span {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 1px;
+    height: 150vh;
+
+    background: #e21f2f;
+
+    transform-origin: center;
+}
+
+.web span:nth-child(1) {
+    transform:
+        translate(-50%, -50%)
+        rotate(0deg);
+}
+
+.web span:nth-child(2) {
+    transform:
+        translate(-50%, -50%)
+        rotate(30deg);
+}
+
+.web span:nth-child(3) {
+    transform:
+        translate(-50%, -50%)
+        rotate(60deg);
+}
+
+.web span:nth-child(4) {
+    transform:
+        translate(-50%, -50%)
+        rotate(90deg);
+}
+
+.web span:nth-child(5) {
+    transform:
+        translate(-50%, -50%)
+        rotate(120deg);
+}
+
+.web span:nth-child(6) {
+    transform:
+        translate(-50%, -50%)
+        rotate(150deg);
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+nav {
+    position: relative;
+    z-index: 5;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 18px 7%;
+
+    background: rgba(3, 6, 12, .75);
+
+    border-bottom:
+        1px solid rgba(255, 255, 255, .08);
+
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #e52535;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+
+    font-size: 14px;
+
+    margin-left: 20px;
+}
+
+
+/* =========================
+   PAGE
+========================= */
+
+.page {
+    position: relative;
+    z-index: 2;
+
+    min-height: calc(100vh - 65px);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 55px 18px;
+}
+
+
+/* =========================
+   TITLE
+========================= */
+
+.title {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.title small {
+    color: #e72a3c;
+
+    font-weight: bold;
+
+    letter-spacing: 4px;
+}
+
+.title h1 {
+    margin-top: 8px;
+
+    font-size:
+        clamp(38px, 8vw, 72px);
+
+    text-transform: uppercase;
+
+    letter-spacing: -2px;
+
+    text-shadow:
+        3px 3px 0 #a91525;
+}
+
+.title p {
+    color: #aebbd0;
+
+    margin-top: 12px;
+
+    font-size: 16px;
+}
+
+
+/* =========================
+   THREE BOXES
+========================= */
+
+.cards {
+    width: min(1050px, 95vw);
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+
+/* Individual box */
+
+.choice {
+    min-height: 270px;
+
+    border:
+        2px solid rgba(220, 31, 49, .65);
+
+    border-radius: 22px;
+
+    background:
+        linear-gradient(
+            150deg,
+            rgba(15, 23, 39, .95),
+            rgba(5, 8, 16, .97)
+        );
+
+    box-shadow:
+        0 20px 45px rgba(0, 0, 0, .4);
+
+    cursor: pointer;
+
+    transition:
+        .25s;
+
+    position: relative;
+
+    overflow: hidden;
+
+    color: white;
+}
+
+.choice:hover {
+    transform:
+        translateY(-8px)
+        scale(1.02);
+
+    border-color: #e52a3c;
+
+    box-shadow:
+        0 25px 55px
+        rgba(220, 30, 50, .22);
+}
+
+.choice:active {
+    transform: scale(.98);
+}
+
+
+/* Image / icon area */
+
+.art {
+    height: 175px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    font-size: 85px;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(220, 30, 50, .15),
+            transparent 65%
+        );
+}
+
+.choice h2 {
+    font-size: 20px;
+
+    margin-bottom: 7px;
+}
+
+.choice p {
+    color: #9daabd;
+
+    font-size: 13px;
+}
+
+
+/* =========================
+   SUB PAGES
+========================= */
+
+.subpage {
+    display: none;
+
+    width: min(800px, 94vw);
+
+    text-align: center;
+
+    animation:
+        appear .45s ease;
+}
+
+@keyframes appear {
+
+    from {
+        opacity: 0;
+        transform:
+            translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0);
+    }
+}
+
+
+.subpage .content {
+    padding: 45px 25px;
+
+    border:
+        2px solid rgba(220, 31, 49, .65);
+
+    border-radius: 28px;
+
+    background:
+        rgba(7, 11, 20, .94);
+
+    box-shadow:
+        0 25px 70px
+        rgba(0, 0, 0, .55);
+}
+
+
+.big-icon {
+    font-size: 90px;
+
+    margin-bottom: 15px;
+}
+
+
+.subpage h2 {
+    font-size:
+        clamp(30px, 7vw, 55px);
+
+    margin-bottom: 15px;
+
+    color: white;
+
+    text-shadow:
+        2px 2px 0 #a91525;
+}
+
+
+.subpage p {
+    color: #b5c1d2;
+
+    line-height: 1.8;
+
+    max-width: 600px;
+
+    margin: auto;
+}
+
+
+/* Back button */
+
+.back {
+    margin-top: 25px;
+
+    border: 0;
+
+    border-radius: 999px;
+
+    padding: 13px 24px;
+
+    background: #e31f35;
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.back:hover {
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   FINAL MESSAGE
+========================= */
+
+.final-message {
+    margin-top: 35px;
+
+    color: #ff5261;
+
+    font-size: 25px;
+
+    font-weight: bold;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    position: relative;
+
+    z-index: 2;
+
+    text-align: center;
+
+    color: #657286;
+
+    font-size: 12px;
+
+    padding:
+        10px 20px 25px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 750px) {
+
+    .cards {
+        grid-template-columns: 1fr;
+
+        max-width: 450px;
+    }
+
+    .choice {
+        min-height: 230px;
+    }
+
+    .art {
+        height: 140px;
+    }
+}
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     SPIDER WEB
+========================= -->
+
+<div class="web">
+
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+
+</div>
+
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<nav>
+
+    <div class="logo">
+
+        WEB<span>LOVE</span> ❤️
+
+    </div>
+
+    <div>
+
+        <a
+            href="Birthday.html"
+            onclick="goHome()">
+
+            Home
+
+        </a>
+
+    </div>
+
+</nav>
+
+
+<main class="page">
+
+
+<!-- ==================================================
+     HOME PAGE — THREE BOXES
+================================================== -->
+
+<section id="home">
+
+
+    <div class="title">
+
+        <small>
+            JUST FOR YOU
+        </small>
+
+        <h1>
+            Hope You'll Love Them
+        </h1>
+
+        <p>
+            Choose one, my love. ❤️
+        </p>
+
+    </div>
+
+
+    <div class="cards">
+
+
+        <!-- =========================
+             FIRST BOX
+        ========================== -->
+
+        <button
+            class="choice"
+            onclick="window.location.href='Picture.html'">
+
+            <div class="art">
+
+                🖼️
+
+            </div>
+
+            <h2>
+                A Special Memory
+            </h2>
+
+            <p>
+                Click to open
+            </p>
+
+        </button>
+
+
+        <!-- =========================
+             SECOND BOX
+        ========================== -->
+
+        <button
+            class="choice"
+            onclick="window.location.href='Letter.html'">
+
+            <div class="art">
+
+                💌
+
+            </div>
+
+            <h2>
+                A Letter For You
+            </h2>
+
+            <p>
+                Click to open
+            </p>
+
+        </button>
+
+
+        <!-- =========================
+             THIRD BOX
+        ========================== -->
+
+        <button
+            class="choice"
+            onclick="window.location.href='Special.html'">
+
+            <div class="art">
+
+                💐
+
+            </div>
+
+            <h2>
+                Something Special
+            </h2>
+
+            <p>
+                Click to open
+            </p>
+
+        </button>
+
+
+    </div>
+
+
+    <div class="final-message">
+
+        I LOVE YOU ❤️
+
+    </div>
+
+
+</section>
+
+
+
+<!-- ==================================================
+     FIRST PAGE
+================================================== -->
+
+<section
+    id="page1"
+    class="subpage">
+
+    <div class="content">
+
+        <div class="big-icon">
+
+            🖼️
+
+        </div>
+
+        <h2>
+            Our Special Memory
+        </h2>
+
+        <div
+            style="
+            font-size:70px;
+            margin-top:25px;
+            ">
+
+            🕷️❤️🕸️
+
+        </div>
+
+        <button
+            class="back"
+            onclick="goHome()">
+
+            ← Back
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     SECOND PAGE
+================================================== -->
+
+<section
+    id="page2"
+    class="subpage">
+
+    <div class="content">
+
+        <div class="big-icon">
+
+            💌
+
+        </div>
+
+        <h2>
+            A Letter For You
+        </h2>
+
+
+        <div
+            style="
+            font-size:45px;
+            margin-top:25px;
+            ">
+
+            With all my love 💕
+
+        </div>
+
+        <button
+            class="back"
+            onclick="goHome()">
+
+            ← Back
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- ==================================================
+     THIRD PAGE
+================================================== -->
+
+<section
+    id="page3"
+    class="subpage">
+
+    <div class="content">
+
+        <div class="big-icon">
+
+            💐
+
+        </div>
+
+        <h2>
+            Something Special
+        </h2>
+
+    
+
+        <div
+            style="
+            font-size:55px;
+            margin-top:25px;
+            ">
+
+            🎁 🕷️ ❤️
+
+        </div>
+
+        <p style="margin-top:20px;">
+
+            Happy Birthday, my love! 🎂
+
+        </p>
+
+        <button
+            class="back"
+            onclick="goHome()">
+
+            ← Back
+
+        </button>
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<footer>
+
+    Made with love ❤️
+    • Spider-Man inspired birthday website
+
+</footer>
+
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+function openPage(pageId) {
+
+    // Hide the home page
+    document.getElementById("home")
+        .style.display = "none";
+
+
+    // Hide all sub-pages
+    document
+        .querySelectorAll(".subpage")
+        .forEach(function(page) {
+
+            page.style.display = "none";
+
+        });
+
+
+    // Show selected page
+    document.getElementById(pageId)
+        .style.display = "block";
+
+
+    // Scroll to top
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+}
+
+
+function goHome() {
+
+    // Hide all sub-pages
+    document
+        .querySelectorAll(".subpage")
+        .forEach(function(page) {
+
+            page.style.display = "none";
+
+        });
+
+
+    // Show home page
+    document.getElementById("home")
+        .style.display = "block";
+
+
+    // Scroll to top
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+}
+
+</script>
+
+
+</body>
+</html>

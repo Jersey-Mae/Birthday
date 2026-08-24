@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday My Love ❤️</title>
+
+<style>
+
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================
+   BODY
+========================= */
+
+body {
+    min-height: 100vh;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    color: white;
+
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            rgba(220, 30, 50, 0.25),
+            transparent 35%
+        ),
+        linear-gradient(
+            145deg,
+            #03050a,
+            #0b1424 50%,
+            #05080f
+        );
+
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   SPIDER WEB BACKGROUND
+========================= */
+
+.web {
+    position: fixed;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    opacity: 0.12;
+}
+
+
+/* Center circles */
+
+.web::before,
+.web::after {
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    transform:
+        translate(-50%, -50%);
+
+    border:
+        1px solid #e51d35;
+
+    border-radius: 50%;
+}
+
+
+.web::before {
+    width: 90vw;
+    height: 90vw;
+}
+
+
+.web::after {
+    width: 55vw;
+    height: 55vw;
+}
+
+
+/* Web lines */
+
+.web span {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 1px;
+    height: 150vh;
+
+    background: #e51d35;
+
+    transform-origin: center;
+}
+
+
+.web span:nth-child(1) {
+    transform:
+        translate(-50%, -50%)
+        rotate(0deg);
+}
+
+
+.web span:nth-child(2) {
+    transform:
+        translate(-50%, -50%)
+        rotate(30deg);
+}
+
+
+.web span:nth-child(3) {
+    transform:
+        translate(-50%, -50%)
+        rotate(60deg);
+}
+
+
+.web span:nth-child(4) {
+    transform:
+        translate(-50%, -50%)
+        rotate(90deg);
+}
+
+
+.web span:nth-child(5) {
+    transform:
+        translate(-50%, -50%)
+        rotate(120deg);
+}
+
+
+.web span:nth-child(6) {
+    transform:
+        translate(-50%, -50%)
+        rotate(150deg);
+}
+
+
+/* =========================
+   NAVIGATION
+========================= */
+
+nav {
+    position: relative;
+
+    z-index: 5;
+
+    height: 65px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 7%;
+
+    background:
+        rgba(3, 5, 10, 0.85);
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,0.08);
+
+    backdrop-filter:
+        blur(10px);
+}
+
+
+.logo {
+    font-size: 17px;
+
+    font-weight: 900;
+
+    letter-spacing: 2px;
+}
+
+
+.logo span {
+    color: #e51d35;
+}
+
+
+.home-button {
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    padding: 8px 15px;
+
+    border:
+        1px solid
+        rgba(229,29,53,0.6);
+
+    border-radius: 20px;
+
+    transition: 0.25s;
+}
+
+
+.home-button:hover {
+    background: #e51d35;
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+main {
+    position: relative;
+
+    z-index: 2;
+
+    min-height:
+        calc(100vh - 65px);
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    padding:
+        55px 20px 70px;
+}
+
+
+/* =========================
+   TITLE
+========================= */
+
+.title {
+    text-align: center;
+
+    margin-bottom: 35px;
+}
+
+
+.title-small {
+    display: block;
+
+    color: #e51d35;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    letter-spacing: 5px;
+
+    margin-bottom: 10px;
+}
+
+
+.title h1 {
+    font-size:
+        clamp(38px, 8vw, 75px);
+
+    font-weight: 900;
+
+    line-height: 1.05;
+
+    text-transform: uppercase;
+
+    letter-spacing: -2px;
+
+    text-shadow:
+        3px 3px 0 #921122,
+        0 0 25px
+        rgba(229,29,53,0.2);
+}
+
+
+.title h1 span {
+    color: #e51d35;
+}
+
+
+.title p {
+    color: #aebbd0;
+
+    margin-top: 15px;
+
+    font-size: 15px;
+}
+
+
+/* =========================
+   MESSAGE BOX
+========================= */
+
+.message-box {
+
+    width:
+        min(950px, 95vw);
+
+    min-height: 500px;
+
+    position: relative;
+
+    padding:
+        50px 55px;
+
+    border:
+        3px solid
+        rgba(229,29,53,0.75);
+
+    border-radius: 25px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(15,24,40,0.96),
+            rgba(3,7,14,0.97)
+        );
+
+    box-shadow:
+        0 30px 80px
+        rgba(0,0,0,0.55),
+
+        inset 0 0 40px
+        rgba(229,29,53,0.04);
+
+    overflow: hidden;
+}
+
+
+/* Red corner decoration */
+
+.message-box::before {
+    content: "";
+
+    position: absolute;
+
+    width: 150px;
+    height: 150px;
+
+    top: -80px;
+    right: -80px;
+
+    border-radius: 50%;
+
+    border:
+        2px solid
+        rgba(229,29,53,0.5);
+}
+
+
+.message-box::after {
+    content: "🕷️";
+
+    position: absolute;
+
+    right: 25px;
+    bottom: 20px;
+
+    font-size: 45px;
+
+    opacity: 0.25;
+}
+
+
+/* =========================
+   MESSAGE TITLE
+========================= */
+
+.message-title {
+
+    text-align: center;
+
+    margin-bottom: 30px;
+}
+
+
+.message-title h2 {
+
+    font-size:
+        clamp(30px, 6vw, 48px);
+
+    text-transform: uppercase;
+
+    color: white;
+
+    text-shadow:
+        2px 2px 0 #921122;
+}
+
+
+.message-title h2 span {
+    color: #e51d35;
+}
+
+
+.message-title p {
+
+    margin-top: 8px;
+
+    color: #8997ab;
+
+    font-size: 13px;
+
+    letter-spacing: 2px;
+}
+
+
+/* =========================
+   MESSAGE TEXT
+========================= */
+
+.message {
+
+    max-width: 750px;
+
+    margin: auto;
+
+    padding:
+        30px;
+
+    border-left:
+        3px solid #e51d35;
+
+    border-right:
+        3px solid
+        rgba(229,29,53,0.35);
+
+    background:
+        rgba(255,255,255,0.025);
+
+    border-radius: 10px;
+
+    line-height: 1.9;
+
+    color: #d9e1ed;
+
+    font-size: 17px;
+
+    text-align: center;
+}
+
+
+.message .highlight {
+
+    color: #ff5265;
+
+    font-weight: bold;
+}
+
+
+/* =========================
+   HEART
+========================= */
+
+.heart {
+
+    text-align: center;
+
+    font-size: 55px;
+
+    margin-top: 25px;
+
+    animation:
+        heartbeat 1.5s infinite;
+}
+
+
+@keyframes heartbeat {
+
+    0% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.12);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.08);
+    }
+
+    60% {
+        transform: scale(1);
+    }
+
+}
+
+
+/* =========================
+   BACK BUTTON
+========================= */
+
+.back-button {
+
+    display: block;
+
+    margin:
+        35px auto 0;
+
+    padding:
+        13px 25px;
+
+    border: none;
+
+    border-radius: 999px;
+
+    background:
+        #e51d35;
+
+    color: white;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        0.25s;
+
+    box-shadow:
+        0 8px 25px
+        rgba(229,29,53,0.25);
+}
+
+
+.back-button:hover {
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 12px 30px
+        rgba(229,29,53,0.4);
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+
+    position: relative;
+
+    z-index: 2;
+
+    text-align: center;
+
+    color: #647187;
+
+    font-size: 12px;
+
+    padding:
+        0 20px 25px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    main {
+        padding:
+            40px 15px 50px;
+    }
+
+    .message-box {
+
+        padding:
+            30px 18px;
+
+        min-height: 450px;
+
+    }
+
+    .message {
+
+        padding:
+            22px 15px;
+
+        font-size: 15px;
+
+        line-height: 1.8;
+    }
+
+    .title h1 {
+        letter-spacing: -1px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     SPIDER WEB
+========================= -->
+
+<div class="web">
+
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+
+</div>
+
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<nav>
+
+    <div class="logo">
+
+        WEB<span>LOVE</span> ❤️
+
+    </div>
+
+
+    <a
+        href="index.html"
+        class="home-button">
+
+        Home
+
+    </a>
+
+</nav>
+
+
+<!-- =========================
+     MAIN PAGE
+========================= -->
+
+<main>
+
+
+    <!-- TITLE -->
+
+    <div class="title">
+
+        <span class="title-small">
+            A SPECIAL DAY
+        </span>
+
+        <h1>
+            Happy Birthday
+            <span>My Love</span>
+        </h1>
+
+        <p>
+            A little message from my heart to yours ❤️
+        </p>
+
+    </div>
+
+
+
+    <!-- =========================
+         MESSAGE BOX
+    ========================= -->
+
+    <section class="message-box">
+
+
+        <!-- MESSAGE HEADING -->
+
+        <div class="message-title">
+
+            <h2>
+                <span>Hi My Hubby</span>
+            </h2>
+
+            <p>
+                OPEN THIS WITH LOVE ❤️
+            </p>
+
+        </div>
+
+
+
+        <!-- =========================
+             YOUR MESSAGE
+        ========================= -->
+
+        <div class="message">
+
+            <p>
+
+          
+Happy birthday, my love. ❤️
+
+Thank you for everything. Thank you for making me feel the kind of love I’ve always wanted and prayed for. And most of all, thank you for simply existing. I’m so grateful that a person like you exists in this world and that somehow, I get to call you mine.
+
+You probably don’t know just how happy I am to have you in my life. I’m genuinely so happy and blessed that you’re my man. I pray that you achieve every dream and every goal you have in life. I hope you get everything your heart desires because you truly deserve it.
+
+Even though we don’t get to talk all the time, I notice how you still try your best to show me your love in your own ways. And I want you to know that I appreciate every little thing you do. You make me feel loved, even in the simplest ways.
+
+You know I LOVE YOU—so, so, so much. More than words can ever explain. ❤️
+
+Kabalo ko na nag lisod ka kay ako pd ga galisod pero naa ka dya pn nga Andaman mo hulat og mo sabot . 
+Bisan sa  sa atong mga luha saksi sila Kong unsa nato nga mingaw ang usag usa pero we still fighting for it. 
+
+I just you wanna know na dle ma takos sa metrosan Kung onsa taka ka palangga. Love please don't blame yourself i know sometimes Gina blame mo self mo na tani naa ka sa akong duol no please don't do that it's gonna happened soon I will make sure it will gonna happened.  HUBBY thank you naa ka (*huna² na pd na siya nga wla man) nuh uh abi Rana nimo for me naa ka permi ,kabalo ka karun ra nako ni iingun pero everytime na alone ako Gina storya ko self ko just pretend na naa ka sa akong side *ya hahaha sound like buang but ya . Naa ka permi and I'm sorry if I'm not that really good as your girl i may not be perfect but I  promise you na I pag Laban taka I will protect you, will love you all of my life. 
+
+Hubby thank you for saving me 🥹 I LOVE YOU SOOOOO.... MUCH❤️
+
+Again, happy birthday, my love. 🎂❤️
+
+Thank you for loving me.
+Thank you for changing me.
+Thank you for being there for me.
+Thank you for staying.
+Thank you for your patience, even when I’m not easy to understand. 😂
+And thank you for choosing me, again and again.
+
+And please always remember that I’m here for you. I’ll always be your kakampi, your kaaway sometimes 😂, your comfort, your karamay, your safe place, and hopefully… your future wife. Yieeeee! HAHAHAHA. 💍❤️
+
+No matter what happens, no matter what situation you find yourself in, and no matter what life brings your way, I want you to remember that you will never have to face it alone. I’ll be right here beside you, supporting you, cheering you on, and loving you through it all.
+
+I’ll always be here—not only on your happiest days, but also on the days when things get difficult.
+
+I love you more than you know, my love.
+I love you beyond the universe and back. 🌎✨❤️
+
+Happy birthday, my hubby. 🥺❤️
+
+I love you. Always. ❤️
+                <br><br>
+
+                Happy Birthday again,
+                <span class="highlight">
+                    my love. ❤️
+                </span>
+
+            </p>
+
+        </div>
+
+
+
+        <!-- HEART -->
+
+        <div class="heart">
+
+            ❤️
+
+        </div>
+
+
+
+        <!-- BACK BUTTON -->
+
+        <button
+            class="back-button"
+            onclick="history.back()">
+
+            ← Back
+
+        </button>
+
+
+    </section>
+
+
+</main>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    Made with love ❤️
+    • Spider-Man inspired
+
+</footer>
+
+
+</body>
+</html>

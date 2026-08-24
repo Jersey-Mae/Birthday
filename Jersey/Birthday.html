@@ -1,0 +1,667 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday, Hubby ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    min-height: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            rgba(210, 30, 45, 0.28),
+            transparent 30%
+        ),
+        linear-gradient(
+            145deg,
+            #05070d 0%,
+            #101827 48%,
+            #07101c 100%
+        );
+
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Spider web background */
+
+.web {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.18;
+}
+
+.web::before,
+.web::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    border: 1px solid #e21f2f;
+    border-radius: 50%;
+}
+
+.web::before {
+    width: 130vw;
+    height: 130vw;
+}
+
+.web::after {
+    width: 90vw;
+    height: 90vw;
+}
+
+.web i {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    height: 150vh;
+    width: 1px;
+
+    background: #e21f2f;
+    transform-origin: center;
+}
+
+.web i:nth-child(1) {
+    transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.web i:nth-child(2) {
+    transform: translate(-50%, -50%) rotate(30deg);
+}
+
+.web i:nth-child(3) {
+    transform: translate(-50%, -50%) rotate(60deg);
+}
+
+.web i:nth-child(4) {
+    transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.web i:nth-child(5) {
+    transform: translate(-50%, -50%) rotate(120deg);
+}
+
+.web i:nth-child(6) {
+    transform: translate(-50%, -50%) rotate(150deg);
+}
+
+
+/* Navigation */
+
+nav {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 18px 7%;
+
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+
+    background: rgba(3,6,12,0.65);
+
+    backdrop-filter: blur(10px);
+}
+
+.brand {
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.brand span {
+    color: #e52535;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+
+    margin-left: 20px;
+
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+
+/* Main */
+
+main {
+    position: relative;
+    z-index: 1;
+
+    min-height: calc(100vh - 65px);
+
+    display: grid;
+    place-items: center;
+
+    padding: 45px 18px;
+}
+
+
+/* Main Card */
+
+.card {
+    width: min(920px, 94vw);
+
+    position: relative;
+    overflow: hidden;
+
+    text-align: center;
+
+    padding: 54px 25px 48px;
+
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            150deg,
+            rgba(13,20,34,0.93),
+            rgba(5,8,16,0.96)
+        );
+
+    border: 2px solid rgba(220,31,49,0.72);
+
+    box-shadow:
+        0 0 0 1px rgba(38,103,191,0.2),
+        0 25px 80px rgba(0,0,0,0.55),
+        0 0 50px rgba(217,28,47,0.12);
+}
+
+.card::before {
+    content: "";
+
+    position: absolute;
+
+    left: -20%;
+    top: -55%;
+
+    width: 140%;
+    height: 90%;
+
+    background:
+        linear-gradient(
+            120deg,
+            transparent 30%,
+            rgba(255,255,255,0.06),
+            transparent 70%
+        );
+
+    transform: rotate(-8deg);
+}
+
+
+/* Spider Logo */
+
+.spider {
+    width: 88px;
+    height: 88px;
+
+    margin: 0 auto 20px;
+
+    position: relative;
+
+    filter:
+        drop-shadow(
+            0 8px 15px rgba(0,0,0,0.5)
+        );
+}
+
+.spider .body {
+    position: absolute;
+
+    left: 32px;
+    top: 22px;
+
+    width: 25px;
+    height: 38px;
+
+    border-radius: 48%;
+
+    background: #111;
+
+    border: 3px solid #d92738;
+}
+
+.spider .head {
+    position: absolute;
+
+    left: 29px;
+    top: 5px;
+
+    width: 32px;
+    height: 30px;
+
+    border-radius: 50%;
+
+    background: #c9182a;
+
+    border: 3px solid #111;
+}
+
+.spider b {
+    position: absolute;
+
+    width: 34px;
+    height: 3px;
+
+    background: #111;
+
+    top: 39px;
+    left: 27px;
+
+    transform-origin: left;
+}
+
+.spider b:nth-child(1) {
+    transform: rotate(25deg);
+}
+
+.spider b:nth-child(2) {
+    transform: rotate(-25deg);
+}
+
+.spider b:nth-child(3) {
+    transform: rotate(155deg);
+}
+
+.spider b:nth-child(4) {
+    transform: rotate(-155deg);
+}
+
+
+/* Text */
+
+.eyebrow {
+    color: #e52a3a;
+
+    font-weight: 800;
+
+    letter-spacing: 4px;
+
+    font-size: 12px;
+}
+
+h1 {
+    margin: 9px 0 8px;
+
+    font-size: clamp(42px, 9vw, 82px);
+
+    line-height: 0.92;
+
+    text-transform: uppercase;
+
+    font-weight: 1000;
+
+    letter-spacing: -3px;
+
+    color: white;
+
+    text-shadow:
+        3px 3px 0 #b71929,
+        0 0 22px rgba(224,31,49,0.2);
+}
+
+
+
+.message {
+    max-width: 640px;
+
+    margin: auto;
+
+    color: #aebbd0;
+
+    line-height: 1.7;
+
+    font-size: 16px;
+}
+
+.question {
+    font-size: 24px;
+
+    font-weight: 800;
+
+    margin: 30px 0 20px;
+}
+
+
+/* Buttons */
+
+.buttons {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 14px;
+
+    flex-wrap: wrap;
+}
+
+button {
+    border: 0;
+
+    padding: 15px 27px;
+
+    border-radius: 999px;
+
+    font-weight: 900;
+
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+
+    transition:
+        0.2s transform,
+        0.2s box-shadow;
+}
+
+.yes {
+    background: #e31f35;
+
+    color: white;
+
+    box-shadow:
+        0 8px 24px rgba(227,31,53,0.3);
+}
+
+.no {
+    background: #edf2fa;
+
+    color: #111;
+}
+
+button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,0.35);
+}
+
+
+/* Gift */
+
+#gift {
+    display: none;
+
+    margin: 28px auto 0;
+
+    max-width: 650px;
+
+    padding: 22px;
+
+    border-radius: 18px;
+
+    background:
+        rgba(216,29,48,0.08);
+
+    border:
+        1px solid rgba(216,29,48,0.35);
+}
+
+#gift h3 {
+    font-size: 26px;
+
+    color: #ff5261;
+
+    margin-bottom: 8px;
+}
+
+.heart {
+    font-size: 42px;
+
+    animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse {
+
+    50% {
+        transform: scale(1.18);
+    }
+
+}
+
+
+/* Footer */
+
+footer {
+    position: relative;
+
+    z-index: 2;
+
+    text-align: center;
+
+    color: #68758a;
+
+    font-size: 12px;
+
+    padding: 0 20px 22px;
+}
+
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    nav a {
+        display: none;
+    }
+
+    .card {
+        padding: 40px 18px;
+    }
+
+    .message {
+        font-size: 15px;
+    }
+
+}
+</style>
+</head>
+
+
+<body>
+
+<!-- Spider Web Background -->
+
+<div class="web">
+
+    <i></i>
+    <i></i>
+    <i></i>
+    <i></i>
+    <i></i>
+    <i></i>
+
+</div>
+
+
+<!-- Navigation -->
+
+<nav>
+
+    <div class="brand">
+        WEB<span>LOVE</span> ❤️
+    </div>
+
+    <div>
+
+        <a href="#">
+            Home
+        </a>
+
+        <a href="#gift">
+            My Gift
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- Main Content -->
+
+<main>
+
+    <section class="card">
+
+
+        <!-- Spider Icon -->
+
+        <div class="spider">
+
+            <div class="head"></div>
+
+            <div class="body"></div>
+
+            <b></b>
+            <b></b>
+            <b></b>
+            <b></b>
+
+        </div>
+
+
+        <div class="eyebrow">
+
+            A SPECIAL MESSAGE FOR YOU
+
+        </div>
+
+
+        <h1>
+            Happy Birthday
+            HUBBY
+        </h1>
+
+
+
+        <p class="message">
+
+            Like a superhero swinging through the city,
+            you make my world brighter every single day.
+            I made something special for you...
+
+        </p>
+
+
+        <div class="question">
+
+            Wanna see my gift? 🎁
+
+        </div>
+
+
+        <!-- Buttons -->
+
+        <div class="buttons">
+
+            <button
+                class="yes"
+                onclick="window.location.href='Yes.html'">
+
+                YES, LOVE ❤️
+
+            </button>
+
+
+            <button
+                class="no"
+                onclick="sayNo()">
+
+                NO, THANKS
+
+            </button>
+
+        </div>
+
+
+        <!-- Gift Message -->
+
+        <div id="gift">
+
+            <div class="heart">
+
+                🕷️ ❤️ 🕸️
+
+            </div>
+
+
+            <h3>
+
+                You found your gift!
+
+            </h3>
+
+
+            <p>
+
+                Happy birthday to my favorite person.
+                You are loved more than words can say. 💕
+
+            </p>
+
+        </div>
+
+
+    </section>
+
+</main>
+
+
+<footer>
+
+    Made with love • red, blue &amp; web-inspired birthday theme
+
+</footer>
+
+
+<script>
+
+function showGift() {
+
+    document.getElementById("gift").style.display = "block";
+
+    document
+        .getElementById("gift")
+        .scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+}
+
+
+function sayNo() {
+
+    alert(
+        "Are you sure? 🥺 The gift is waiting for you!"
+    );
+
+}
+
+</script>
+
+</body>
+</html>
